@@ -16,7 +16,6 @@ public class SpringBeanUtil implements ApplicationContextAware {
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        Hashtable
         this.applicationContext=applicationContext;
     }
 

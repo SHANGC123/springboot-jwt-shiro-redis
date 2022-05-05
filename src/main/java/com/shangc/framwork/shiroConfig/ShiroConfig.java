@@ -78,6 +78,7 @@ public class ShiroConfig {
         Map<String,String> urlMap = new LinkedHashMap<>();
         urlMap.put("/login","anon");
         urlMap.put("/logout","anon");
+        urlMap.put("/rabbitmq","anon");
         urlMap.put("/user/*","authc");
         shiroFilterChainDefinition.addPathDefinitions(urlMap);
         return shiroFilterChainDefinition;
