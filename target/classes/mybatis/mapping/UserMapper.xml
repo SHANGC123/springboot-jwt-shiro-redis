@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.shangc.project.dao.UserMapper" >
+  <resultMap id="BaseResultMap" type="com.shangc.project.entity.User" >
+    <id column="user_id" property="userId" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="mobile" property="mobile" jdbcType="VARCHAR" />
+    <result column="dingguan_sex" property="dingguanSex" jdbcType="INTEGER" />
+    <result column="dingguan_birthday" property="dingguanBirthday" jdbcType="TIMESTAMP" />
+    <result column="pwd" property="pwd" jdbcType="VARCHAR" />
+    <result column="image_url" property="imageUrl" jdbcType="VARCHAR" />
+    <result column="nick_name" property="nickName" jdbcType="VARCHAR" />
+    <result column="uId_card" property="uidCard" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="INTEGER" />
+    <result column="is_disabled" property="isDisabled" jdbcType="INTEGER" />
+    <result column="is_deleted" property="isDeleted" jdbcType="INTEGER" />
+    <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    <result column="is_push" property="isPush" jdbcType="INTEGER" />
+    <result column="is_line" property="isLine" jdbcType="VARCHAR" />
+    <result column="is_default_nickname" property="isDefaultNickname" jdbcType="VARCHAR" />
+    <result column="create_source" property="createSource" jdbcType="INTEGER" />
+    <result column="open_id" property="openId" jdbcType="VARCHAR" />
+    <result column="user_code" property="userCode" jdbcType="VARCHAR" />
+    <result column="change_time" property="changeTime" jdbcType="TIMESTAMP" />
+    <result column="share_mobile" property="shareMobile" jdbcType="VARCHAR" />
+  </resultMap>
+
+
+  <sql id="Base_Column_List" >
+    user_id, name, mobile, dingguan_sex, dingguan_birthday, pwd, image_url, nick_name, 
+    uId_card, type, is_disabled, is_deleted, create_time, is_push, is_line, is_default_nickname, 
+    create_source, open_id, user_code, change_time, share_mobile
+  </sql>
+
+  <select id="getUserList" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/> from yz_user
+  </select>
+
+  <select id="getUserInof" parameterType="string" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/> from yz_user where mobile=#{phone}
+  </select>
+
+  <select id="getUserByPwd" parameterType="string" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/> from yz_user where mobile=#{phone} and pwd = #{pwd}
+  </select>
+
+</mapper>
